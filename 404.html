@@ -3,43 +3,27 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Dear Lord - 페이지를 찾을 수 없습니다</title>
+    <meta name="theme-color" content="#1c2836">
 
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+KR:wght@400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-        rel="stylesheet" />
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
     <style>
-        :root {
-            --bg-color: #0d0d0d;
-            --surface-color: #1a1a1a;
-            --accent-color: #dcb850;
-            --text-primary: #f0f0f0;
-            --text-secondary: #999999;
-            --font-logo: 'Cormorant Garamond', serif;
-            --font-heading: 'Playfair Display', 'Noto Serif KR', serif;
-            --font-body: 'Montserrat', 'Noto Serif KR', sans-serif;
-            --glow-color: rgba(220, 184, 80, 0.15);
-            --glow-bg: rgba(13, 13, 13, 0);
-        }
 
-        body.theme-light {
-            --bg-color: #faf8f5;
-            --surface-color: #ffffff;
-            --accent-color: #b08419;
-            --text-primary: #2d2d2d;
-            --text-secondary: #6e6e6e;
-            --glow-color: rgba(176, 132, 25, 0.12);
-            --glow-bg: rgba(250, 248, 245, 0);
+        :root {
+            --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+            --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+            --font-logo: "Cormorant Garamond", "Noto Serif KR", serif;
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         * {
@@ -54,121 +38,193 @@
             width: 100%;
             height: 100%;
             height: 100dvh;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: var(--font-body);
-            -webkit-font-smoothing: antialiased;
             overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: background-color 0.4s ease, color 0.4s ease;
+            background-color: #1c2836;
+            color: #fff;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .photo {
+            position: fixed;
+            inset: 0;
+            background: #1c2836 center / cover no-repeat;
+            animation: photoZoom 2.4s var(--ease) both;
+        }
+
+        .photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(8, 14, 26, 0.5) 0%, rgba(8, 14, 26, 0.18) 30%, rgba(8, 14, 26, 0.4) 60%, rgba(8, 14, 26, 0.8) 100%);
+        }
+
+        .logo {
+            position: fixed;
+            top: calc(env(safe-area-inset-top) + 16px);
+            left: 0;
+            width: 100%;
+            padding: 0 20px;
+            font-family: var(--font-logo);
+            font-size: 1.55rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            line-height: 1;
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo-inner {
+            display: block;
+            max-width: 1040px;
+            margin: 0 auto;
         }
 
         .not-found-container {
             position: relative;
+            height: 100%;
+            padding: 80px 20px calc(env(safe-area-inset-bottom) + 40px);
             display: flex;
             flex-direction: column;
+            justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 0 20px;
-            z-index: 10;
         }
 
-        .divine-backglow {
-            position: absolute;
-            width: clamp(250px, 70vw, 500px);
-            height: clamp(250px, 70vw, 500px);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(circle, var(--glow-color) 0%, var(--glow-bg) 70%);
-            filter: blur(50px);
-            animation: breatheGlow 5s infinite ease-in-out;
-            pointer-events: none;
-            z-index: -1;
+        .not-found-container > * {
+            animation: fadeInUp 0.8s var(--ease) both;
         }
 
         .error-code {
             font-family: var(--font-logo);
-            font-size: clamp(6rem, 20vw, 10rem);
-            font-weight: 300;
-            color: var(--accent-color);
-            line-height: 1;
-            letter-spacing: 0.05em;
-            opacity: 0.8;
-            margin-bottom: 5px;
-            animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            font-size: clamp(6.5rem, 30vw, 11rem);
+            font-weight: 500;
+            line-height: 0.9;
+            letter-spacing: 0.02em;
+            text-shadow: 0 4px 40px rgba(0, 0, 0, 0.35);
         }
 
         .error-subtitle {
-            font-family: var(--font-heading);
-            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
-            color: var(--text-primary);
-            margin-bottom: 25px;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.15s;
+            margin-top: 6px;
+            font-family: var(--font-logo);
+            font-style: italic;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.88);
+            animation-delay: 0.08s;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            margin-top: 34px;
+            padding: 28px 22px 24px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.16) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 28px;
+            backdrop-filter: blur(22px) saturate(1.8) brightness(1.08);
+            -webkit-backdrop-filter: blur(22px) saturate(1.8) brightness(1.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.14), inset 0 0 26px rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.12), 0 22px 56px rgba(0, 0, 0, 0.3);
+            animation-delay: 0.16s;
+        }
+
+        .card::before,
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .card::before {
+            z-index: -1;
+            background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 55%), radial-gradient(90% 70% at 100% 100%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 60%);
+        }
+
+        .card::after {
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.12) 35%, rgba(255, 255, 255, 0.06) 65%, rgba(255, 255, 255, 0.55) 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
         }
 
         .error-title {
-            font-family: var(--font-heading);
-            font-size: clamp(1.5rem, 5vw, 2.2rem);
-            font-style: italic;
-            margin-bottom: 20px;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.3s;
+            font-family: var(--font-serif);
+            font-size: clamp(1.2rem, 5.2vw, 1.45rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.45;
+            word-break: keep-all;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
         }
 
         .error-desc {
-            font-family: 'Noto Serif KR', serif;
-            font-size: clamp(0.95rem, 3.5vw, 1.1rem);
-            color: var(--text-secondary);
-            line-height: 2.0;
+            margin-top: 12px;
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.84);
             word-break: keep-all;
-            margin-bottom: 45px;
-            max-width: 500px;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.45s;
         }
 
         .cta-button {
             display: inline-flex;
+            justify-content: center;
             align-items: center;
-            gap: 10px;
-            padding: 16px 40px;
-            background: transparent;
-            border: 1px solid var(--accent-color);
-            color: var(--accent-color);
-            text-decoration: none;
+            gap: 8px;
+            width: 100%;
+            height: 50px;
+            margin-top: 24px;
+            border-radius: 999px;
+            background: #fff;
+            color: #1d1c1a;
             font-size: 0.95rem;
-            letter-spacing: 0.1em;
-            font-family: 'Noto Serif KR', serif;
-            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 1s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.6s;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
-        .cta-button:hover {
-            background: var(--accent-color);
-            color: var(--bg-color);
-            box-shadow: 0 0 25px rgba(220, 184, 80, 0.4);
-            transform: translateY(-2px);
+        .cta-button svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .cta-button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .cta-button:hover {
+                background: rgba(255, 255, 255, 0.86);
+                transform: translateY(-2px);
+            }
         }
 
         .cta-button:active {
             transform: scale(0.98);
         }
 
+        @media (max-width: 480px) {
+            .error-desc br {
+                display: none;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                top: calc(env(safe-area-inset-top) + 22px);
+                padding: 0 28px;
+                font-size: 1.7rem;
+            }
+        }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(16px);
             }
 
             to {
@@ -177,81 +233,76 @@
             }
         }
 
-        @keyframes breatheGlow {
-
-            0%,
-            100% {
-                opacity: 0.5;
-                transform: translate(-50%, -50%) scale(0.95);
+        @keyframes photoZoom {
+            from {
+                transform: scale(1.08);
             }
 
-            50% {
-                opacity: 1;
-                transform: translate(-50%, -50%) scale(1.05);
+            to {
+                transform: scale(1);
             }
         }
 
-        .footer-watermark {
-            position: absolute;
-            bottom: 30px;
-            font-family: var(--font-logo);
-            font-size: 1rem;
-            letter-spacing: 0.2em;
-            color: var(--text-secondary);
-            opacity: 0.5;
-            text-align: center;
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="not-found-container">
-        <div class="divine-backglow"></div>
+    <div class="photo" id="photo" aria-hidden="true"></div>
 
+    <div class="logo"><span class="logo-inner">Dear Lord</span></div>
+
+    <main class="not-found-container">
         <h1 class="error-code">404</h1>
         <div class="error-subtitle">Not Found</div>
 
-        <h2 class="error-title">원하시는 페이지를 찾을 수 없습니다.</h2>
-        <p class="error-desc">
-            입력하신 주소가 잘못되었거나,<br>
-            페이지가 변경 혹은 삭제되어 현재 접근할 수 없습니다.
-        </p>
+        <div class="card">
+            <h2 class="error-title">원하시는 페이지를 찾을 수 없습니다.</h2>
+            <p class="error-desc">
+                입력하신 주소가 잘못되었거나,<br>
+                페이지가 변경 혹은 삭제되어 현재 접근할 수 없습니다.
+            </p>
 
-        <a href="/" class="cta-button">
-            <i data-lucide="home" style="width: 20px; height: 20px;"></i>
-            메인으로 돌아가기
-        </a>
-    </div>
-
-    <div class="footer-watermark">
-        Dear Lord
-    </div>
+            <a href="/" class="cta-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                    <path
+                        d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+                메인으로 돌아가기
+            </a>
+        </div>
+    </main>
 
     <script>
         (function () {
-            const savedTheme = localStorage.getItem('dearLordTheme');
-            if (savedTheme === 'light') {
-                document.body.classList.add('theme-light');
+            var pathArray = window.location.pathname.split('/');
+            var homePath = '/';
+            if (window.location.hostname.indexOf('github.io') !== -1 && pathArray.length > 1 && pathArray[1]) {
+                homePath = '/' + pathArray[1] + '/';
             }
 
-            const btn = document.querySelector('.cta-button');
-            if (btn) {
-                btn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const currentUrl = window.location.href;
-                    const urlObj = new URL(currentUrl);
-                    const pathArray = window.location.pathname.split('/');
-                    let homePath = '/';
+            var photo = document.getElementById('photo');
+            if (photo) photo.style.backgroundImage = 'url("' + homePath + 'img/photos/prayer-04.jpg")';
 
-                    if (urlObj.hostname.includes('github.io') && pathArray.length > 1) {
-                        homePath = '/' + pathArray[1] + '/';
-                    }
-                    window.location.href = homePath;
-                });
-            }
+            var icon = document.querySelector('link[rel="icon"]');
+            if (icon) icon.setAttribute('href', homePath + 'favicon.ico');
+
+            var btn = document.querySelector('.cta-button');
+            if (btn) btn.setAttribute('href', homePath);
         })();
-    </script>
+</script>
 </body>
 
 </html>

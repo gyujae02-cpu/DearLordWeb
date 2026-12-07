@@ -3101,6 +3101,30 @@
                 { start: "08:27.27", text: "주 임재 앞에 경배해" }
             ]
         },
+        {
+            id: 'gnIgJD8ZJBY', title: '어둔 밤 물리쳐내고', artist: '위클레시아 (WECCLESIA)',
+            lyrics: [
+                { start: "00:00.00", text: "♫" }
+            ]
+        },
+        {
+            id: 'zNfnWXIK-AE', title: '나는 보기 원하네', artist: 'GIFTED',
+            lyrics: [
+                { start: "00:00.00", text: "♫" }
+            ]
+        },
+        {
+            id: 'Hw_bf6mXCLE', title: '오 베들레헴 작은 골', artist: '윤도현',
+            lyrics: [
+                { start: "00:00.00", text: "♫" }
+            ]
+        },
+        {
+            id: 'C5GjZtvVRAo', title: '예수님은 누구신가', artist: '예수전도단 대구화요모임',
+            lyrics: [
+                { start: "00:00.00", text: "♫" }
+            ]
+        },
     ];
 
     window.ytPlaylistData.forEach(song => {

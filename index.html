@@ -3,9 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Dear Lord</title>
+    <meta name="description" content="말씀과 기도, 찬양을 일상 속에서 가까이. 평안한 묵상을 돕는 공간, Dear Lord입니다.">
+    <meta name="theme-color" content="#faf8f4">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dear Lord">
+    <meta property="og:title" content="Dear Lord">
+    <meta property="og:description" content="말씀과 기도, 찬양을 일상 속에서 가까이. 평안한 묵상을 돕는 공간.">
 
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 
@@ -13,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" as="style" crossorigin
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -27,8 +32,7 @@
         <div class="splash-bg-glow"></div>
         <div class="splash-content">
             <div class="splash-logo-wrap">
-                <img src="img/DearLoadIcon_White.png" alt="Icon" class="splash-icon"
-                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2Q0YWYzNyI+PHBhdGggZD0iTTEyIDJMMTIgMjJNMCAxMkwyNCAxMiIgc3Ryb2tlPSIjZDRhZjM3IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='">
+                <img src="img/DearLoadIcon_White.png" alt="" class="splash-icon">
                 <div class="splash-text">Dear Lord</div>
             </div>
             <div class="splash-subtext" id="loading-text">0%</div>
@@ -39,208 +43,268 @@
     </div>
 
     <header>
-        <nav>
-            <div class="logo-group" style="display: flex; align-items: center; gap: 15px;">
-                <a onclick="showPage('home')" class="logo">
-                    <img src="img/DearLoadIcon_White.png" alt="Icon" class="logo-icon"
-                        onerror="this.style.display='none'">
-                    <span class="logo-text">Dear Lord</span>
-                </a>
+        <nav class="top-nav" aria-label="주 메뉴">
+            <a href="#/home" class="logo">
+                <img src="img/DearLoadIcon_White.png" alt="" class="logo-icon">
+                <span class="logo-text">Dear Lord</span>
+            </a>
 
-                <button id="theme-toggle-btn" onclick="toggleTheme()"
-                    style="background:none; border:none; color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; justify-content:center; outline:none; transition: color 0.3s; padding:5px; margin-left: auto;">
-                    <span id="theme-icon-wrap" style="display:flex;">
-                        <i data-lucide="sun"></i>
-                    </span>
-                </button>
-
-                <button id="header-music-btn" onclick="toggleGlobalPlayer()"
-                    style="background:none; border:none; color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; outline:none; transition: color 0.3s; padding:5px;">
-                    <i data-lucide="headphones" id="header-music-icon"></i>
-                </button>
-            </div>
             <ul class="nav-links">
-                <li><a onclick="showPage('home')" id="nav-home" class="active"><i data-lucide="home"
-                            class="nav-icon"></i><span class="nav-text">홈</span></a>
-                </li>
-                <li><a onclick="showPage('bible')" id="nav-bible"><i data-lucide="book-open" class="nav-icon"></i><span
-                            class="nav-text">말씀</span></a></li>
-                <li><a onclick="showPage('prayer')" id="nav-prayer"><i data-lucide="heart-handshake"
-                            class="nav-icon"></i><span class="nav-text">상황별
-                            기도</span></a></li>
-                <li><a onclick="showPage('info')" id="nav-info"><i data-lucide="info" class="nav-icon"></i><span
-                            class="nav-text">정보</span></a>
-                </li>
+                <li><a href="#/home" id="nav-home" class="active"><span class="nav-icon-wrap"><i data-lucide="home"
+                                class="nav-icon"></i></span><span class="nav-text">홈</span></a></li>
+                <li><a href="#/bible" id="nav-bible"><span class="nav-icon-wrap"><i data-lucide="book-open"
+                                class="nav-icon"></i></span><span class="nav-text">말씀</span></a></li>
+                <li><a href="#/prayer" id="nav-prayer"><span class="nav-icon-wrap"><i data-lucide="heart-handshake"
+                                class="nav-icon"></i></span><span class="nav-text">기도</span></a></li>
+                <li><a href="#/music" id="nav-music"><span class="nav-icon-wrap"><i data-lucide="headphones"
+                                class="nav-icon"></i></span><span class="nav-text">찬양</span></a></li>
+                <li><a href="#/info" id="nav-info"><span class="nav-icon-wrap"><i data-lucide="info"
+                                class="nav-icon"></i></span><span class="nav-text">정보</span></a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <div id="page-home" class="page active">
-            <div class="cinematic-container scroll-area">
+        <section id="page-home" class="page is-shown active" aria-label="홈" data-photo="full">
+            <div class="home-bg" aria-hidden="true">
+                <video id="home-bg-video" class="home-bg-video" muted playsinline preload="auto"
+                    disablepictureinpicture tabindex="-1">
+                    <source src="video/home.mp4" type="video/mp4">
+                </video>
+                <video id="home-bg-video-b" class="home-bg-video" muted playsinline preload="auto"
+                    disablepictureinpicture tabindex="-1">
+                    <source src="video/home.mp4" type="video/mp4">
+                </video>
+                <div class="home-veil"></div>
+            </div>
+            <div class="home-container scroll-area" id="home-scroll">
 
-                <div class="cinematic-header">
-                    <div class="divine-backglow"></div>
-                    <div class="home-yt-wrapper" id="home-yt-wrapper">
-                        <div id="home-yt-player"></div>
-                        <div id="home-yt-overlay">
-                            <button class="play-btn overlay-replay-btn" onclick="replayHomeYt()" title="다시 재생">
-                                <div class="play-icon-container">
-                                    <i data-lucide="rotate-cw" style="width: 32px; height: 32px;"></i>
-                                </div>
-                            </button>
+                <div class="home-hero" id="home-hero">
+                    <div class="home-hero-body" id="intro-body">
+                        <p class="intro-ref" id="intro-ref"></p>
+                        <p class="intro-text" id="intro-text" aria-live="polite"></p>
+                        <div class="intro-brand" id="intro-brand" hidden>
+                            <img src="img/DearLoadIcon_White.png" alt="" class="intro-brand-icon">
+                            <span class="intro-brand-text">Dear Lord</span>
+                        </div>
+                        <button type="button" class="intro-replay" id="intro-replay" data-action="intro-replay" hidden>
+                            <i data-lucide="rotate-cw"></i><span>처음부터 다시 보기</span>
+                        </button>
+                    </div>
+                    <div class="intro-progress" id="intro-progress" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <button type="button" class="intro-skip" data-action="intro-skip">오늘 하루 건너뛰기</button>
+                    <button type="button" class="scroll-hint" data-action="home-scroll-down" aria-label="아래로 내려가기">
+                        <i data-lucide="chevron-down"></i>
+                    </button>
+                </div>
+
+                <div class="home-inner" id="home-more">
+
+                    <div class="home-video">
+                        <div class="home-yt-wrapper" id="home-yt-wrapper">
+                            <div id="home-yt-player"></div>
+                            <div id="home-yt-overlay">
+                                <button type="button" class="play-btn overlay-replay-btn" data-action="home-replay"
+                                    aria-label="다시 재생">
+                                    <span class="play-icon-container"><i data-lucide="rotate-cw"></i></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lyrics-wrap">
+                            <div id="cinematic-text" aria-live="off"></div>
+                        </div>
+
+                        <div class="hero-foot">
+                            <div class="song-info" id="home-yt-info">
+                                &lt;더 초즌&gt; 시즌 2 에피소드 8: 산지 너머
+                            </div>
+
+                            <div class="home-controls">
+                                <button type="button" id="replay-btn" class="play-btn" data-action="home-replay"
+                                    aria-label="다시 재생">
+                                    <span class="play-icon-container"><i data-lucide="rotate-cw"></i></span>
+                                </button>
+
+                                <button type="button" id="mute-toggle-btn" class="play-btn" data-action="home-mute"
+                                    aria-label="소리 켜기/끄기">
+                                    <span class="play-icon-container" id="home-mute-wrap"><i
+                                            data-lucide="volume-x"></i></span>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="lyrics-wrap">
-                    <div id="cinematic-text"></div>
-                </div>
-
-                <div class="song-control-wrap">
-                    <div class="song-info" id="home-yt-info"
-                        style="margin-bottom: 12px; font-weight: 400; font-size: 0.85rem;">
-                        &lt;더 초즌&gt; 시즌 2 에피소드 8: 산지 너머
+                    <div class="home-links">
+                        <a href="#/bible" class="home-link is-bible">
+                            <span class="home-link-icon"><i data-lucide="book-open"></i></span>
+                            <span class="home-link-text">
+                                <span class="home-link-title">말씀</span>
+                                <span class="home-link-desc">성경 읽기</span>
+                            </span>
+                        </a>
+                        <a href="#/prayer" class="home-link is-prayer">
+                            <span class="home-link-icon"><i data-lucide="heart-handshake"></i></span>
+                            <span class="home-link-text">
+                                <span class="home-link-title">기도</span>
+                                <span class="home-link-desc">상황별 기도문</span>
+                            </span>
+                        </a>
+                        <a href="#/music" class="home-link is-music">
+                            <span class="home-link-icon"><i data-lucide="headphones"></i></span>
+                            <span class="home-link-text">
+                                <span class="home-link-title">찬양</span>
+                                <span class="home-link-desc">찬양 듣기</span>
+                            </span>
+                        </a>
                     </div>
 
-                    <div style="display: flex; gap: 20px; align-items: center; justify-content: center;">
-                        <button id="replay-btn" class="play-btn" onclick="replayHomeYt()" title="다시 재생">
-                            <div class="play-icon-container">
-                                <i data-lucide="rotate-cw"></i>
-                            </div>
-                        </button>
-
-                        <button id="mute-toggle-btn" class="play-btn" onclick="toggleHomeMute()" title="음소거/해제">
-                            <div class="play-icon-container">
-                                <svg id="vol-off-svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" style="transition: opacity 0.3s;">
-                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                    <line x1="23" y1="9" x2="17" y2="15"></line>
-                                    <line x1="17" y1="9" x2="23" y2="15"></line>
-                                </svg>
-                                <svg id="vol-up-svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                                    stroke-linejoin="round" style="display: none; transition: opacity 0.3s;">
-                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                                </svg>
-                            </div>
-                        </button>
-                    </div>
                 </div>
-
-                <div class="home-minimal-cta">
-                    <a href="javascript:void(0)" onclick="showPage('bible')" class="minimal-btn">
-                        <i data-lucide="book-open"></i>
-                        <span class="minimal-text">말씀 보기</span>
-                    </a>
-                    <span class="cta-divider">|</span>
-                    <a href="javascript:void(0)" onclick="showPage('prayer')" class="minimal-btn">
-                        <i data-lucide="heart-handshake"></i>
-                        <span class="minimal-text">상황별 기도</span>
-                    </a>
-                </div>
-
             </div>
-        </div>
+        </section>
 
-        <div id="page-bible" class="page">
+        <section id="page-bible" class="page" aria-label="말씀">
             <div class="bible-container scroll-area" id="bible-scroll-container">
-                <div id="bible-header-wrap"
-                    style="position: sticky; top: 0; z-index: 100; padding: 10px 0; background: transparent; transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);">
-                    <div class="bible-header prayer-view-content"
-                        style="padding: 15px 25px; margin: 0; background: rgba(26, 26, 26, 0.85);">
+                <div class="page-hero" id="bible-hero">
+                    <div class="hero-text">
+                        <p class="page-eyebrow">성경전서 개역한글판</p>
+                        <h2 class="hero-title" id="bible-hero-title">말씀</h2>
+                    </div>
+                </div>
 
-                        <div class="bible-version-info">
-                            <i data-lucide="info"></i> 성경전서 개역한글판
-                        </div>
-
-                        <div class="font-controls-container"
-                            style="justify-content: space-between; margin: 0; padding: 0; align-items: center;">
-                            <div class="bible-selectors">
-                                <div class="select-wrapper">
-                                    <select id="bible-book-select" onchange="changeBibleBook()"></select>
-                                    <i data-lucide="chevron-down" class="select-arrow"></i>
-                                </div>
-                                <div class="select-wrapper">
-                                    <select id="bible-chapter-select" onchange="changeBibleChapter()"></select>
-                                    <i data-lucide="chevron-down" class="select-arrow"></i>
-                                </div>
-                                <div class="select-wrapper">
-                                    <select id="bible-verse-select" onchange="changeBibleVerse()"></select>
-                                    <i data-lucide="chevron-down" class="select-arrow"></i>
-                                </div>
+                <div id="bible-header-wrap">
+                    <div class="bible-header">
+                        <div class="bible-selectors">
+                            <div class="select-wrapper is-book">
+                                <select id="bible-book-select" aria-label="성경 권"></select>
+                                <i data-lucide="chevrons-up-down" class="select-arrow"></i>
                             </div>
-                            <div style="display: flex; gap: 8px; flex-shrink: 0;">
-                                <button class="font-btn" onclick="adjustFontSize(-0.1)" title="글자 축소">
-                                    <i data-lucide="minus"></i>
+                            <div class="select-wrapper">
+                                <select id="bible-chapter-select" aria-label="장"></select>
+                                <i data-lucide="chevrons-up-down" class="select-arrow"></i>
+                            </div>
+                            <div class="select-wrapper">
+                                <select id="bible-verse-select" aria-label="절"></select>
+                                <i data-lucide="chevrons-up-down" class="select-arrow"></i>
+                            </div>
+                        </div>
+                        <div class="bible-tools">
+                            <div class="font-btn-group">
+                                <button type="button" class="font-btn" data-action="copy-page-link"
+                                    aria-label="이 말씀 주소 복사">
+                                    <i data-lucide="link"></i>
                                 </button>
-                                <button class="font-btn" onclick="adjustFontSize(0.1)" title="글자 확대">
-                                    <i data-lucide="plus"></i>
+                                <button type="button" class="font-btn" id="typing-toggle" data-action="typing-toggle"
+                                    aria-label="타자 연습" aria-pressed="false">
+                                    <i data-lucide="keyboard"></i>
+                                </button>
+                                <button type="button" class="font-btn" data-action="font-dec" aria-label="글자 축소">
+                                    <span class="font-glyph" aria-hidden="true">가</span>
+                                </button>
+                                <button type="button" class="font-btn" data-action="font-inc" aria-label="글자 확대">
+                                    <span class="font-glyph is-large" aria-hidden="true">가</span>
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div id="bible-content" class="prayer-view-content"
-                    style="padding: 30px; border-radius: 16px; margin-top: 10px;"></div>
-                <div id="bible-nav-buttons" class="prayer-nav-buttons"
-                    style="border-top: none; margin-top: 10px; margin-bottom: 20px;"></div>
+                <div id="bible-content"></div>
+                <div id="bible-nav-buttons" class="prayer-nav-buttons"></div>
             </div>
-        </div>
+        </section>
 
-        <div id="page-prayer" class="page">
-            <div class="search-container" id="search-container" style="display: none;">
-                <input type="text" id="prayer-search-input" class="search-input" placeholder="기도문 제목이나 내용을 검색해보세요..."
-                    autocomplete="off">
+        <section id="page-prayer" class="page" aria-label="상황별 기도">
+            <div class="prayer-scroll scroll-area" id="prayer-scroll">
+            <div class="page-hero" id="prayer-hero" hidden>
+                <div class="hero-text">
+                    <p class="page-eyebrow" id="prayer-hero-eyebrow"></p>
+                    <h2 class="hero-title" id="prayer-hero-title"></h2>
+                    <p class="hero-sub" id="prayer-hero-sub"></p>
+                </div>
+            </div>
+
+            <div class="search-container" id="search-container" hidden>
+                <input type="search" id="prayer-search-input" class="search-input" placeholder="제목이나 내용 검색"
+                    aria-label="기도문 검색" autocomplete="off">
                 <i data-lucide="search" class="search-icon"></i>
             </div>
 
-            <div id="back-container"
-                style="display: none; width: 100%; max-width: 700px; text-align: left; padding-bottom: 15px; flex-shrink: 0;">
-                <span class="back-nav" id="back-btn"
-                    style="color:var(--accent-color); cursor:pointer; font-family: 'Noto Serif KR', serif; font-size: 1.05rem; transition: opacity 0.3s ease; display:flex; align-items:center; gap:5px;">
-                    <i data-lucide="chevron-left" style="width:18px; height:18px;"></i> 목록으로
-                </span>
+            <div id="back-container" hidden>
+                <a class="back-nav" id="back-btn" href="#/prayer">
+                    <i data-lucide="chevron-left"></i> 목록으로
+                </a>
             </div>
 
-            <div id="prayer-browser" class="scroll-area"></div>
-        </div>
+            <div id="prayer-browser"></div>
+            </div>
+        </section>
 
-        <div id="page-info" class="page">
+        <section id="page-music" class="page" aria-label="찬양">
+            <div id="music-browser" class="scroll-area">
+            <div class="page-hero" id="music-hero">
+                <div class="hero-text">
+                    <p class="page-eyebrow">Praise</p>
+                    <h2 class="hero-title">찬양</h2>
+                    <p class="hero-sub">가사와 함께 듣는 찬양</p>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <input type="search" id="music-search-input" class="search-input" placeholder="제목이나 아티스트 검색"
+                    aria-label="찬양 검색" autocomplete="off">
+                <i data-lucide="search" class="search-icon"></i>
+            </div>
+
+            <div class="music-toolbar">
+                <span class="music-count" id="music-count"></span>
+                <div class="view-toggle" role="group" aria-label="목록 보기 방식">
+                    <button type="button" class="view-toggle-btn" data-action="music-view" data-view="grid"
+                        aria-label="사진과 함께 보기" aria-pressed="true"><i data-lucide="layout-grid"></i></button>
+                    <button type="button" class="view-toggle-btn" data-action="music-view" data-view="list"
+                        aria-label="제목만 보기" aria-pressed="false"><i data-lucide="list"></i></button>
+                </div>
+            </div>
+
+                <ul id="music-list" class="music-list"></ul>
+                <p id="music-empty" class="list-empty" hidden></p>
+            </div>
+        </section>
+
+        <section id="page-info" class="page" aria-label="정보">
             <div class="info-container scroll-area">
-                <h2 class="info-header-title">Information</h2>
+                <div class="page-hero" id="info-hero">
+                    <div class="hero-text">
+                        <p class="page-eyebrow">Jesus Loves You</p>
+                        <h2 class="hero-title">Dear Lord</h2>
+                        <p class="hero-sub">말씀과 기도, 찬양을 일상 속에서 가까이</p>
+                    </div>
+                </div>
 
                 <section class="info-section">
                     <div class="info-card">
-                        <h4><i data-lucide="sparkles"></i>Vision & Purpose</h4>
+                        <h4><i data-lucide="sparkles"></i>Vision &amp; Purpose</h4>
                         <p>
                             <b>말씀</b>과 <b>기도</b>, <b>찬양</b>을 일상 속에서 가까이.<br>
                             평안한 묵상을 돕는 공간, Dear Lord입니다.
                         </p>
 
-                        <div
-                            style="margin-top: 25px; padding-top: 20px; border-top: 1px dashed rgba(220, 184, 80, 0.3); text-align: center;">
-                            <p
-                                style="font-family: 'Noto Serif KR', serif; font-size: 0.9rem; font-style: italic; color: var(--accent-color); line-height: 1.6; opacity: 0.9;">
-                                "아무것도 염려하지 말고 오직 모든 일에 기도와 간구로<br>너희 구할 것을 감사함으로 하나님께 아뢰라"
+                        <div class="info-quote">
+                            <p class="info-quote-text">
+                                "아무것도 염려하지 말고 오직 모든 일에 기도와 간구로 <br>너희 구할 것을 감사함으로 하나님께 아뢰라"
                             </p>
-                            <span
-                                style="display: block; margin-top: 8px; font-size: 0.75rem; color: var(--text-secondary); opacity: 0.7;">
-                                - 빌립보서 4:6 -
-                            </span>
+                            <span class="info-quote-source">빌립보서 4:6</span>
                         </div>
                     </div>
                 </section>
 
-                <section class="info-section" style="animation-delay: 0.1s;">
+                <section class="info-section delay-1">
                     <div class="info-card">
                         <h4><i data-lucide="user"></i>Developer</h4>
 
-                        <p
-                            style="margin-bottom: 15px; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); word-break: keep-all;">
+                        <p class="info-note">
                             나누고 싶은 기도문이나 찬양이 있다면 이메일로 보내주세요.<br>
                             검토 후 소중히 반영하겠습니다.
                         </p>
@@ -253,161 +317,158 @@
                     </div>
                 </section>
 
-                <section class="info-section" style="animation-delay: 0.2s;">
+                <section class="info-section delay-2">
                     <div class="info-card">
-                        <h4><i data-lucide="copyright"></i>Resources & Credits</h4>
-                        <p>
-                            • <b>Scripture:</b> 성경전서 개역한글판 <a
-                                href="https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_4_1" target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem; margin-left: 5px;">[Link]</a><br>
-
-                            • <b>Prayers:</b> 인스타그램 @jun.bible <a href="https://www.instagram.com/jun.bible/"
-                                target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem; margin-left: 5px;">[Link]</a><br>
-
-                            • <b>Videos:</b> 더 초즌 시리즈 <a href="https://watch.thechosen.tv/" target="_blank"
-                                style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem; margin-left: 5px;">[Link]</a><br>
-
-                            • <b>Music:</b> 유튜브 &lt;호연하다&gt; 채널 외 선별된 유튜브 찬양 모음
-                        </p>
+                        <h4><i data-lucide="copyright"></i>Resources &amp; Credits</h4>
+                        <ul class="credit-list">
+                            <li>
+                                <span class="credit-label">Scripture</span>
+                                <span class="credit-text">성경전서 개역한글판</span>
+                                <a class="credit-link" href="https://www.bskorea.or.kr/bbs/content.php?co_id=subpage2_3_4_1" target="_blank" rel="noopener noreferrer"
+                                    aria-label="대한성서공회 열기"><i data-lucide="arrow-up-right"></i></a>
+                            </li>
+                            <li>
+                                <span class="credit-label">Prayers</span>
+                                <span class="credit-text">인스타그램 @jun.bible</span>
+                                <a class="credit-link" href="https://www.instagram.com/jun.bible/" target="_blank" rel="noopener noreferrer"
+                                    aria-label="인스타그램 @jun.bible 열기"><i data-lucide="arrow-up-right"></i></a>
+                            </li>
+                            <li>
+                                <span class="credit-label">Videos</span>
+                                <span class="credit-text">더 초즌 시리즈</span>
+                                <a class="credit-link" href="https://watch.thechosen.tv/" target="_blank" rel="noopener noreferrer"
+                                    aria-label="더 초즌 열기"><i data-lucide="arrow-up-right"></i></a>
+                            </li>
+                            <li>
+                                <span class="credit-label">Music</span>
+                                <span class="credit-text">유튜브 &lt;호연하다&gt; 채널 외 선별된 유튜브 찬양 모음</span>
+                            </li>
+                        </ul>
                     </div>
                 </section>
 
-                <section class="info-section notice-box" style="animation-delay: 0.3s;">
+                <section class="info-section notice-box delay-3">
                     <span>
                         본 서비스는 비영리 목적으로 운영되는 프로젝트이며,<br>
                         <b>방문자의 어떠한 개인정보도 직접 수집하거나 저장하지 않습니다.</b>
                     </span>
-                    <span style="margin-top: 15px;">
+                    <span>
                         서비스 내 모든 콘텐츠의 저작권은 원저작권자에게 귀속되며,<br>
                         본 서비스는 이를 통해 어떠한 상업적 수익도 창출하지 않습니다.
                     </span>
-                    <span style="margin-top: 15px;">
+                    <span>
                         만약 제공되는 콘텐츠가 귀하의 권리를 침해한다고 판단될 경우,<br>
                         관리자에게 문의해 주시면 즉시 검토 후 삭제 등의 필요한 조치를 취하겠습니다.
                     </span>
                 </section>
 
-                <div
-                    style="text-align: center; margin-top: 30px; animation: fadeInUp 1s ease forwards; animation-delay: 0.4s; opacity: 0;">
-                    <a onclick="copyShareLink(this)" class="cta-button">
+                <div class="info-action delay-4">
+                    <button type="button" class="cta-button" data-action="copy-site-link">
                         <i data-lucide="link"></i> 주소 복사하기
-                    </a>
+                    </button>
                 </div>
 
-                <div
-                    style="text-align: center; margin-top: 20px; animation: fadeInUp 1s ease forwards; animation-delay: 0.45s; opacity: 0;">
-                    <button onclick="toggleEmailPolicy()"
-                        style="background: none; border: none; color: var(--text-secondary); text-decoration: underline; font-size: 0.8rem; cursor: pointer; font-family: 'Noto Serif KR', serif; outline: none; padding: 5px;">
+                <div class="info-action info-action-sub delay-5">
+                    <button type="button" class="text-link-btn" data-action="toggle-email-policy"
+                        aria-controls="email-policy-text" aria-expanded="false">
                         이메일 무단 수집 거부
                     </button>
-                    <div id="email-policy-text"
-                        style="display: none; margin-top: 15px; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.6; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); text-align: left; word-break: keep-all; font-family: 'Noto Serif KR', serif; transition: all 0.3s ease;">
+                    <div id="email-policy-text" class="email-policy" hidden>
                         본 웹사이트는 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단 수집되는 것을 거부합니다.<br>
                         이를 위반 시 『정보통신망 이용 촉진 및 정보보호 등에 관한 법률』등에 의해 처벌받을 수 있습니다.
                     </div>
                 </div>
 
-                <div class="info-watermark" style="animation-delay: 0.5s; animation: fadeInUp 1s ease forwards;">
-                    <span
-                        style="font-family: 'Noto Serif KR', serif; font-size: clamp(0.85rem, 3vw, 0.95rem); letter-spacing: 0.1em; font-style: italic; margin-bottom: 15px; color: var(--accent-color);">
-                        Jesus Loves You
-                    </span>
+                <div class="info-watermark">
+                    <span class="watermark-tagline">Jesus Loves You</span>
 
-                    <img src="img/DearLoadIcon_White.png" alt="Dear Lord Watermark" onerror="this.style.display='none'">
+                    <img src="img/DearLoadIcon_White.png" alt="">
                     <span class="watermark-text">Dear Lord</span>
-                    <div style="margin: 20px 0 0 0;">
-                        <img src="https://hits.sh/dearlord.kr.svg?style=for-the-badge&label=VISITS&color=dcb850"
-                            alt="VISITS" style="width: 77px !important; height: auto !important;
-                    filter: none !important;
-                    -webkit-filter: none !important;
-                    opacity: 1 !important;
-                    display: inline-block !important;
-                    aspect-ratio: auto !important;
-                    background: none !important;
-                    border: none !important;" onerror="this.style.display='none'">
+                    <div class="visit-badge-wrap">
+                        <img class="visit-badge"
+                            src="https://hits.sh/dearlord.kr.svg?style=for-the-badge&label=VISITS&color=a8842c"
+                            alt="방문 수">
                     </div>
 
                     <span class="copyright-text">&copy; 2026 Jaegyu Lee. All Rights Reserved.</span>
                 </div>
             </div>
+        </section>
     </main>
 
-    <div id="global-music-player">
-        <div id="yt-player-container"
-            style="position: absolute; top: -9999px; left: -9999px; width: 1px; height: 1px; opacity: 0.01; pointer-events: none;">
-        </div>
+    <button type="button" id="player-chip" class="player-chip" data-action="player-show" aria-label="찬양 플레이어 펼치기">
+        <span class="chip-art" aria-hidden="true"><img id="chip-thumbnail" alt=""></span>
+        <span class="chip-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    </button>
 
-        <div id="gmp-playlist-popup" class="scroll-area">
-            <div class="gmp-playlist-header">
-                <span>플레이리스트</span>
-                <i data-lucide="x" onclick="togglePlaylist()" style="cursor:pointer; width: 18px; height: 18px;"></i>
-            </div>
-            <ul id="gmp-playlist-ul" style="list-style: none;"></ul>
-        </div>
+    <div id="global-music-player" aria-label="찬양 플레이어">
+        <div id="yt-player-container"></div>
 
-        <div class="gmp-progress-container" id="gmp-progress-container"
-            onclick="seekYtProgress(event, 'gmp-progress-container')">
+        <div class="gmp-progress-container" id="gmp-progress-container" data-action="player-seek"
+            data-bar="gmp-progress-bar">
             <div class="gmp-progress-bar" id="gmp-progress-bar"></div>
         </div>
         <div class="gmp-controls-wrapper">
-            <div class="gmp-info" onclick="openFullscreenPlayer()" style="cursor: pointer;">
-                <div class="gmp-thumbnail-wrapper">
-                    <img id="gmp-thumbnail" src="" alt="Thumbnail">
-                </div>
-                <div class="gmp-track-info">
-                    <div id="gmp-title">-</div>
-                    <div id="gmp-artist">-</div>
-                </div>
-            </div>
+            <button type="button" class="gmp-info" data-action="player-open-fs" aria-label="플레이어 크게 보기">
+                <span class="gmp-thumbnail-wrapper">
+                    <img id="gmp-thumbnail" alt="">
+                </span>
+                <span class="gmp-track-info">
+                    <span id="gmp-title">-</span>
+                    <span id="gmp-artist">-</span>
+                </span>
+            </button>
 
             <div class="gmp-controls">
-                <button class="gmp-btn" id="gmp-shuffle" onclick="toggleYtShuffle()" title="랜덤 재생">
+                <button type="button" class="gmp-btn" id="gmp-shuffle" data-action="player-shuffle"
+                    aria-label="랜덤 재생">
                     <i data-lucide="shuffle"></i>
                 </button>
-                <button class="gmp-btn" id="gmp-prev" onclick="playPrevYt()" title="이전곡">
+                <button type="button" class="gmp-btn" id="gmp-prev" data-action="player-prev" aria-label="이전 곡">
                     <i data-lucide="skip-back"></i>
                 </button>
-                <button class="gmp-btn gmp-play-btn" id="gmp-playpause" onclick="toggleYtPlayPause()" title="재생/일시정지">
-                    <span id="gmp-playpause-wrap" style="display:flex;">
-                        <i data-lucide="circle-play"></i>
-                    </span>
+                <button type="button" class="gmp-btn gmp-play-btn" id="gmp-playpause" data-action="player-toggle"
+                    aria-label="재생/일시정지">
+                    <span id="gmp-playpause-wrap" class="icon-wrap"><i data-lucide="play"></i></span>
                 </button>
-                <button class="gmp-btn" id="gmp-next" onclick="playNextYt()" title="다음곡">
+                <button type="button" class="gmp-btn" id="gmp-next" data-action="player-next" aria-label="다음 곡">
                     <i data-lucide="skip-forward"></i>
                 </button>
-                <button class="gmp-btn" id="gmp-repeat" onclick="toggleYtRepeat()" title="반복 재생">
-                    <span id="gmp-repeat-wrap" style="display:flex;">
-                        <i data-lucide="repeat"></i>
-                    </span>
+                <button type="button" class="gmp-btn" id="gmp-repeat" data-action="player-repeat"
+                    aria-label="한 곡 반복">
+                    <span id="gmp-repeat-wrap" class="icon-wrap"><i data-lucide="repeat"></i></span>
                 </button>
             </div>
 
             <div class="gmp-extra">
-                <button class="gmp-btn" id="gmp-playlist-btn" onclick="togglePlaylist()" title="플레이리스트">
+                <a class="gmp-btn" href="#/music" aria-label="찬양 목록">
                     <i data-lucide="list-music"></i>
-                </button>
-                <button class="gmp-btn" id="gmp-fullscreen-btn" onclick="openFullscreenPlayer()" title="전체화면">
+                </a>
+                <button type="button" class="gmp-btn" data-action="player-open-fs" aria-label="플레이어 크게 보기">
                     <i data-lucide="chevron-up"></i>
+                </button>
+                <button type="button" class="gmp-btn" data-action="player-hide"
+                    aria-label="플레이어 내리기">
+                    <i data-lucide="chevron-down"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <div id="fullscreen-player">
+    <div id="fullscreen-player" role="dialog" aria-label="찬양 플레이어" aria-hidden="true">
         <div id="fs-bg"></div>
         <div class="fs-header">
-            <button onclick="closeFullscreenPlayer()" title="닫기">
-                <i data-lucide="chevron-down" style="width: 32px; height: 32px;"></i>
+            <button type="button" class="fs-close" data-action="player-close-fs" aria-label="닫기">
+                <i data-lucide="chevron-down"></i>
             </button>
-            <button id="fs-playlist-btn" onclick="toggleFsPlaylist()" title="플레이리스트">
+            <button type="button" id="fs-playlist-btn" data-action="player-fs-playlist" aria-label="플레이리스트">
                 <i data-lucide="list-music"></i>
             </button>
         </div>
 
         <div class="fs-content">
             <div class="fs-artwork-wrap">
-                <img id="fs-artwork" src="" alt="Artwork">
+                <img id="fs-artwork" alt="">
             </div>
 
             <div class="fs-right-column">
@@ -416,27 +477,29 @@
                         <h2 id="fs-title-large">-</h2>
                         <div class="fs-artist-row">
                             <p id="fs-artist-large">-</p>
-                            <a id="fs-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="fs-yt-link-btn" title="YouTube에서 보기">
+                            <a id="fs-yt-link" href="#" target="_blank" rel="noopener noreferrer"
+                                class="fs-yt-link-btn" aria-label="YouTube에서 보기">
                                 <i data-lucide="external-link"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="fs-lyrics-area" id="fs-lyrics-focus-area" onclick="toggleFsLyricsMode()">
+                <div class="fs-lyrics-area" id="fs-lyrics-focus-area" data-action="player-lyrics-mode">
                     <div id="fs-lyrics-container"></div>
                 </div>
 
-                <div class="fs-lyrics-full-area" id="fs-lyrics-full-area">
-                    <button class="gmp-btn fs-lyrics-collapse-btn" onclick="toggleFsLyricsMode()" title="접기">
+                <div class="fs-lyrics-full-area" id="fs-lyrics-full-area" data-action="player-lyrics-mode">
+                    <button type="button" class="gmp-btn fs-lyrics-collapse-btn" data-action="player-lyrics-mode"
+                        aria-label="가사 접기">
                         <i data-lucide="chevron-up"></i>
                     </button>
                     <div id="fs-lyrics-full-list"></div>
                 </div>
 
                 <div class="fs-progress-area">
-                    <div class="fs-progress-container" id="fs-progress-container"
-                        onclick="seekYtProgress(event, 'fs-progress-container')">
+                    <div class="fs-progress-container" id="fs-progress-container" data-action="player-seek"
+                        data-bar="fs-progress-bar">
                         <div class="fs-progress-bar" id="fs-progress-bar"></div>
                     </div>
                     <div class="fs-time-labels">
@@ -446,26 +509,24 @@
                 </div>
 
                 <div class="fs-controls">
-                    <button class="gmp-btn" id="fs-shuffle" onclick="toggleYtShuffle()">
+                    <button type="button" class="gmp-btn" id="fs-shuffle" data-action="player-shuffle"
+                        aria-label="랜덤 재생">
                         <i data-lucide="shuffle"></i>
                     </button>
-                    <button class="gmp-btn" id="fs-prev" onclick="playPrevYt()">
+                    <button type="button" class="gmp-btn" id="fs-prev" data-action="player-prev" aria-label="이전 곡">
                         <i data-lucide="skip-back"></i>
                     </button>
-                    <button class="gmp-btn gmp-play-btn" id="fs-playpause" onclick="toggleYtPlayPause()">
-                        <span id="fs-playpause-wrap" style="display:flex;">
-                            <i data-lucide="circle-play"></i>
-                        </span>
+                    <button type="button" class="gmp-btn gmp-play-btn" id="fs-playpause" data-action="player-toggle"
+                        aria-label="재생/일시정지">
+                        <span id="fs-playpause-wrap" class="icon-wrap"><i data-lucide="play"></i></span>
                     </button>
-                    <button class="gmp-btn" id="fs-next" onclick="playNextYt()">
+                    <button type="button" class="gmp-btn" id="fs-next" data-action="player-next" aria-label="다음 곡">
                         <i data-lucide="skip-forward"></i>
                     </button>
-                    <button class="gmp-btn" id="fs-repeat" onclick="toggleYtRepeat()">
-                        <span id="fs-repeat-wrap" style="display:flex;">
-                            <i data-lucide="repeat"></i>
-                        </span>
+                    <button type="button" class="gmp-btn" id="fs-repeat" data-action="player-repeat"
+                        aria-label="한 곡 반복">
+                        <span id="fs-repeat-wrap" class="icon-wrap"><i data-lucide="repeat"></i></span>
                     </button>
-
                 </div>
             </div>
         </div>
@@ -473,29 +534,30 @@
         <div id="fs-playlist-overlay">
             <div class="fs-playlist-overlay-header">
                 <h3>플레이리스트</h3>
+                <span class="fs-playlist-count" id="fs-playlist-count"></span>
             </div>
             <ul id="fs-playlist-ul" class="scroll-area"></ul>
         </div>
     </div>
 
-    <div id="inapp-warning-modal" class="modal-overlay">
+    <div id="inapp-warning-modal" class="modal-overlay" role="dialog" aria-labelledby="inapp-warning-title">
         <div class="modal-content">
-            <button class="modal-close-icon" onclick="closeInAppWarning()" title="닫기">
+            <button type="button" class="modal-close-icon" data-action="modal-close" aria-label="닫기">
                 <i data-lucide="x"></i>
             </button>
             <i data-lucide="external-link" class="modal-icon"></i>
-            <h3>외부 브라우저 사용 권장</h3>
+            <h3 id="inapp-warning-title">외부 브라우저 사용 권장</h3>
             <p>인스타그램 등의 앱 내 브라우저에서는<br>정책으로 인하여 오디오를 재생할 수 없습니다.<br>감상을 위해 <b>삼성, 사파리, 크롬, 파이어폭스 브라우저 등</b><br>외부 브라우저로
                 접속해 주세요.</p>
             <div class="modal-buttons">
-                <button class="modal-btn btn-copy" onclick="copyUrlForExternal()">주소 복사하기</button>
+                <button type="button" class="modal-btn btn-copy" data-action="modal-copy">주소 복사하기</button>
             </div>
         </div>
     </div>
 
-    <div id="toast-container" class="toast-container"></div>
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
 
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
     <script src="assets/js/prayers.js"></script>
     <script src="assets/js/playlist.js"></script>
     <script src="https://www.youtube.com/iframe_api" async></script>
