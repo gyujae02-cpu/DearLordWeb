@@ -161,6 +161,18 @@
                         </a>
                     </div>
 
+                    <footer class="site-footer is-on-photo">
+                        <a class="site-footer-home" href="https://beaconlabs.co.kr" target="_blank" rel="noopener noreferrer"
+                            aria-label="BEACON LABS 홈페이지 열기"><img class="site-footer-logo" src="img/beaconlabs/beaconlabs_horizontal_reverse.svg" alt=""
+                            width="1102" height="283"></a>
+                        <div class="site-footer-text">
+                            <p class="site-footer-biz"><span>비콘랩스 (BEACON LABS) · 대표 이재규</span><span class="site-footer-sep" aria-hidden="true"> · </span><span>사업자등록번호 490-34-01814</span></p>
+                            <p>경기도 성남시 분당구 판교로711번길 10, 4층 402-가28호(야탑동)</p>
+                            <p><a href="mailto:official.beaconlabs@gmail.com">official.beaconlabs@gmail.com</a> · <a href="https://beaconlabs.co.kr" target="_blank" rel="noopener noreferrer">beaconlabs.co.kr</a></p>
+                            <p class="site-footer-copy">&copy; 2026 비콘랩스. All rights reserved.</p>
+                        </div>
+                    </footer>
+
                 </div>
             </div>
         </section>
@@ -195,6 +207,10 @@
                                 <button type="button" class="font-btn" data-action="copy-page-link"
                                     aria-label="이 말씀 주소 복사">
                                     <i data-lucide="link"></i>
+                                </button>
+                                <button type="button" class="font-btn" data-action="verse-share-open"
+                                    aria-label="말씀 이미지로 공유">
+                                    <i data-lucide="share"></i>
                                 </button>
                                 <button type="button" class="font-btn" id="typing-toggle" data-action="typing-toggle"
                                     aria-label="타자 연습" aria-pressed="false">
@@ -302,23 +318,6 @@
 
                 <section class="info-section delay-1">
                     <div class="info-card">
-                        <h4><i data-lucide="user"></i>Developer</h4>
-
-                        <p class="info-note">
-                            나누고 싶은 기도문이나 찬양이 있다면 이메일로 보내주세요.<br>
-                            검토 후 소중히 반영하겠습니다.
-                        </p>
-
-                        <div class="contact-links">
-                            <a href="mailto:gyujae02@gmail.com">
-                                <i data-lucide="mail"></i> Email
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="info-section delay-2">
-                    <div class="info-card">
                         <h4><i data-lucide="copyright"></i>Resources &amp; Credits</h4>
                         <ul class="credit-list">
                             <li>
@@ -380,18 +379,25 @@
                 </div>
 
                 <div class="info-watermark">
-                    <span class="watermark-tagline">Jesus Loves You</span>
-
-                    <img src="img/DearLoadIcon_White.png" alt="">
-                    <span class="watermark-text">Dear Lord</span>
                     <div class="visit-badge-wrap">
                         <img class="visit-badge"
                             src="https://hits.sh/dearlord.kr.svg?style=for-the-badge&label=VISITS&color=a8842c"
                             alt="방문 수">
                     </div>
 
-                    <span class="copyright-text">&copy; 2026 Jaegyu Lee. All Rights Reserved.</span>
                 </div>
+
+                <footer class="site-footer">
+                    <a class="site-footer-home" href="https://beaconlabs.co.kr" target="_blank" rel="noopener noreferrer"
+                        aria-label="BEACON LABS 홈페이지 열기"><img class="site-footer-logo" src="img/beaconlabs/beaconlabs_wordmark_color.svg" alt=""
+                        width="738" height="188"></a>
+                    <div class="site-footer-text">
+                        <p class="site-footer-biz"><span>비콘랩스 (BEACON LABS) · 대표 이재규</span><span class="site-footer-sep" aria-hidden="true"> · </span><span>사업자등록번호 490-34-01814</span></p>
+                        <p>경기도 성남시 분당구 판교로711번길 10, 4층 402-가28호(야탑동)</p>
+                        <p><a href="mailto:official.beaconlabs@gmail.com">official.beaconlabs@gmail.com</a> · <a href="https://beaconlabs.co.kr" target="_blank" rel="noopener noreferrer">beaconlabs.co.kr</a></p>
+                        <p class="site-footer-copy">&copy; 2026 비콘랩스. All rights reserved.</p>
+                    </div>
+                </footer>
             </div>
         </section>
     </main>
@@ -402,7 +408,6 @@
     </button>
 
     <div id="global-music-player" aria-label="찬양 플레이어">
-        <div id="yt-player-container"></div>
 
         <div class="gmp-progress-container" id="gmp-progress-container" data-action="player-seek"
             data-bar="gmp-progress-bar">
@@ -420,10 +425,6 @@
             </button>
 
             <div class="gmp-controls">
-                <button type="button" class="gmp-btn" id="gmp-shuffle" data-action="player-shuffle"
-                    aria-label="랜덤 재생">
-                    <i data-lucide="shuffle"></i>
-                </button>
                 <button type="button" class="gmp-btn" id="gmp-prev" data-action="player-prev" aria-label="이전 곡">
                     <i data-lucide="skip-back"></i>
                 </button>
@@ -433,10 +434,6 @@
                 </button>
                 <button type="button" class="gmp-btn" id="gmp-next" data-action="player-next" aria-label="다음 곡">
                     <i data-lucide="skip-forward"></i>
-                </button>
-                <button type="button" class="gmp-btn" id="gmp-repeat" data-action="player-repeat"
-                    aria-label="한 곡 반복">
-                    <span id="gmp-repeat-wrap" class="icon-wrap"><i data-lucide="repeat"></i></span>
                 </button>
             </div>
 
@@ -461,6 +458,12 @@
             <button type="button" class="fs-close" data-action="player-close-fs" aria-label="닫기">
                 <i data-lucide="chevron-down"></i>
             </button>
+            <div class="fs-mode-toggle" id="fs-mode-toggle" role="group" aria-label="보기 방식">
+                <button type="button" class="is-on" data-action="player-video-mode" data-mode="song"
+                    aria-pressed="true" aria-label="음악" title="음악"><i data-lucide="music"></i></button>
+                <button type="button" data-action="player-video-mode" data-mode="video"
+                    aria-pressed="false" aria-label="동영상" title="동영상"><i data-lucide="video"></i></button>
+            </div>
             <button type="button" id="fs-playlist-btn" data-action="player-fs-playlist" aria-label="플레이리스트">
                 <i data-lucide="list-music"></i>
             </button>
@@ -469,6 +472,7 @@
         <div class="fs-content">
             <div class="fs-artwork-wrap">
                 <img id="fs-artwork" alt="">
+                <div class="fs-video" aria-hidden="true"><div id="yt-player-container"></div></div>
             </div>
 
             <div class="fs-right-column">
@@ -552,6 +556,36 @@
             <div class="modal-buttons">
                 <button type="button" class="modal-btn btn-copy" data-action="modal-copy">주소 복사하기</button>
             </div>
+        </div>
+    </div>
+
+    <div id="verse-share-modal" class="share-overlay" role="dialog" aria-label="말씀 이미지 공유" aria-hidden="true">
+        <div class="share-sheet">
+            <div class="share-head">
+                <h3>말씀 공유</h3>
+                <div class="share-ratio" role="group" aria-label="이미지 비율">
+                    <button type="button" class="is-on" data-action="verse-share-ratio" data-ratio="story"
+                        aria-pressed="true" aria-label="스토리 비율 9:16">9:16</button>
+                    <button type="button" data-action="verse-share-ratio" data-ratio="square"
+                        aria-pressed="false" aria-label="정사각형 1:1">1:1</button>
+                </div>
+                <button type="button" class="share-close" data-action="verse-share-close" aria-label="닫기">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="share-preview">
+                <img id="verse-share-img" alt="공유할 이미지 미리보기" width="1080" height="1920">
+            </div>
+            <div class="share-bgs" id="verse-share-bgs" role="group" aria-label="배경 고르기"></div>
+            <div class="share-actions">
+                <button type="button" class="share-btn" id="verse-share-send" data-action="verse-share-send" hidden>
+                    <i data-lucide="share"></i><span>공유하기</span>
+                </button>
+                <button type="button" class="share-btn is-primary" data-action="verse-share-save">
+                    <i data-lucide="download"></i><span>이미지 저장</span>
+                </button>
+            </div>
+            <p class="share-note">인스타그램 스토리 비율(1080×1920)로 저장돼요.</p>
         </div>
     </div>
 

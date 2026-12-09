@@ -54,7 +54,8 @@
         animFrameId: null,
         isReplaying: false,
         isTucked: false,
-        isLyricsFullMode: false
+        isLyricsFullMode: false,
+        isVideoMode: false
     };
 
     const DOM = {
@@ -334,6 +335,15 @@
 
     function handleRoute() {
         const { page, args } = parseRoute();
+        if (AppState.currentPage && AppState.currentPage !== page) {
+            if (page === 'music') {
+                if (YTState.autoTucked) showMiniPlayer();
+                YTState.autoTucked = false;
+            } else if (YTState.isVisible) {
+                hideMiniPlayer();
+                YTState.autoTucked = true;
+            }
+        }
         showPage(page);
         setTitle(PAGE_TITLES[page]);
         if (page !== 'bible') setTypingMode(false);
@@ -482,6 +492,417 @@
         container.appendChild(frag);
         if (DOM.bibleScrollContainer) DOM.bibleScrollContainer.scrollTop = 0;
         if (DOM.bibleHeaderWrap) DOM.bibleHeaderWrap.classList.remove('is-hidden');
+        Share.ctx = { name: bookName, chap: chapNo, verses: verses };
+        Share.picked = [];
+        Share.bar = null;
+    }
+
+    const SHARE_W = 1080;
+    const SHARE_H = 1920;
+    const SHARE_MAX = 5;
+    const SHARE_BGS = [
+        { src: 'img/photos/bible.jpg' },
+        { src: 'img/photos/prayer-01.jpg' },
+        { src: 'img/photos/prayer-02.jpg' },
+        { src: 'img/photos/prayer-03.jpg' },
+        { src: 'img/photos/prayer-04.jpg' },
+        { src: 'img/photos/prayer-05.jpg' },
+        { src: 'img/photos/music.jpg' },
+        { src: 'img/photos/info.jpg' },
+        { color: '#16233f', label: '남색' },
+        { color: '#f6f1e6', label: '아이보리', dark: true },
+        { color: '#ffffff', label: '흰색', dark: true },
+        { color: '#141414', label: '검정' },
+        { color: '#e9dcc6', label: '베이지', dark: true },
+        { color: '#6b4a2f', label: '갈색' },
+        { color: '#8f6a14', label: '금색' },
+        { color: '#4d6b57', label: '초록' },
+        { color: '#dfe9ee', label: '하늘색', dark: true },
+        { color: '#3f5f86', label: '파랑' },
+        { color: '#f1dcdc', label: '분홍', dark: true },
+        { color: '#7a4b5b', label: '자주' },
+        { color: '#f3e7bd', label: '연노랑', dark: true },
+        { color: '#dcd6ea', label: '연보라', dark: true },
+        { color: '#8b8a85', label: '회색' },
+        { color: '#5d5a3c', label: '올리브' }
+    ];
+    const Share = { ctx: null, picked: [], bar: null, item: null, bg: 0, blob: null, url: null, name: '', token: 0, images: {} };
+
+    function shareRefText() {
+        const list = Share.picked;
+        let range = String(list[0]);
+        const contiguous = list.every((v, i) => i === 0 || v === list[i - 1] + 1);
+        if (list.length > 1) range = contiguous ? `${list[0]}-${list[list.length - 1]}` : list.join(', ');
+        return `${Share.ctx.name} ${Share.ctx.chap}:${range}`;
+    }
+
+    function shareSyncRows() {
+        if (!DOM.bibleContent) return;
+        DOM.bibleContent.querySelectorAll('.verse-row').forEach((row) => {
+            row.classList.toggle('verse-picked', Share.picked.indexOf(Number(row.dataset.verse)) !== -1);
+        });
+        if (Share.bar) { Share.bar.remove(); Share.bar = null; }
+        if (Share.picked.length === 0) return;
+        const last = DOM.bibleContent.querySelector(`.verse-row[data-verse="${Share.picked[Share.picked.length - 1]}"]`);
+        if (!last) return;
+        const bar = el('div', 'verse-share-bar');
+        bar.appendChild(el('span', 'verse-share-ref', shareRefText()));
+        const make = el('button', 'verse-share-make');
+        make.type = 'button';
+        make.dataset.action = 'verse-share-open';
+        make.appendChild(iconEl('image'));
+        make.appendChild(el('span', null, '이미지 만들기'));
+        bar.appendChild(make);
+        const clear = el('button', 'verse-share-clear');
+        clear.type = 'button';
+        clear.dataset.action = 'verse-share-clear';
+        clear.setAttribute('aria-label', '선택 해제');
+        clear.appendChild(iconEl('x'));
+        bar.appendChild(clear);
+        last.after(bar);
+        renderIcons(bar);
+        Share.bar = bar;
+    }
+
+    function sharePickRow(row) {
+        const no = Number(row.dataset.verse);
+        const at = Share.picked.indexOf(no);
+        if (at !== -1) Share.picked.splice(at, 1);
+        else if (Share.picked.length >= SHARE_MAX) { showToast(`한 번에 ${SHARE_MAX}절까지 담을 수 있어요.`); return; }
+        else { Share.picked.push(no); Share.picked.sort((a, b) => a - b); }
+        shareSyncRows();
+    }
+
+    function shareClear() {
+        Share.picked = [];
+        shareSyncRows();
+    }
+
+    function shareLoadImage(src) {
+        if (Share.images[src]) return Share.images[src];
+        Share.images[src] = new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => { delete Share.images[src]; reject(new Error('image load failed')); };
+            img.src = src;
+        });
+        return Share.images[src];
+    }
+
+    function shareWrap(ctx, text, maxWidth) {
+        const lines = [];
+        let line = '';
+        text.split(/\s+/).filter(Boolean).forEach((word) => {
+            const next = line ? `${line} ${word}` : word;
+            if (ctx.measureText(next).width <= maxWidth) { line = next; return; }
+            if (line) lines.push(line);
+            line = word;
+            while (ctx.measureText(line).width > maxWidth && line.length > 1) {
+                let cut = line.length - 1;
+                while (cut > 1 && ctx.measureText(line.slice(0, cut)).width > maxWidth) cut--;
+                lines.push(line.slice(0, cut));
+                line = line.slice(cut);
+            }
+        });
+        if (line) lines.push(line);
+        return lines;
+    }
+
+    function shareBalance(ctx, text, maxWidth) {
+        const base = shareWrap(ctx, text, maxWidth);
+        if (base.length < 2) return base;
+        let lo = maxWidth * 0.55;
+        let hi = maxWidth;
+        let best = base;
+        for (let i = 0; i < 7; i++) {
+            const mid = (lo + hi) / 2;
+            const tryLines = shareWrap(ctx, text, mid);
+            if (tryLines.length <= base.length) { best = tryLines; hi = mid; } else lo = mid;
+        }
+        return best;
+    }
+
+    function shareTint(img, color, size) {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const x = c.getContext('2d');
+        x.drawImage(img, 0, 0, size, size);
+        x.globalCompositeOperation = 'source-in';
+        x.fillStyle = color;
+        x.fillRect(0, 0, size, size);
+        return c;
+    }
+
+    async function shareDraw() {
+        const bg = SHARE_BGS[Share.bg];
+        const item = Share.item;
+        const text = item.text;
+        const ref = item.ref;
+        const serif = '"Noto Serif KR", "Nanum Myeongjo", serif';
+        const sans = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+        const logoFont = '"Cormorant Garamond", "Noto Serif KR", serif';
+
+        const waits = [];
+        if (document.fonts && document.fonts.load) {
+            waits.push(document.fonts.load(`600 60px ${serif}`, text));
+            waits.push(document.fonts.load(`600 36px ${sans}`, ref));
+            waits.push(document.fonts.load(`500 54px ${logoFont}`, 'Dear Lord'));
+        }
+        const photoP = bg.src ? shareLoadImage(bg.src) : Promise.resolve(null);
+        const iconP = shareLoadImage('img/DearLoadIcon_White.png').catch(() => null);
+        await Promise.all(waits.map((p) => p.catch(() => null)));
+        const photo = await photoP;
+        const icon = await iconP;
+
+        const square = Share.square;
+        const SHARE_H = square ? 1080 : 1920;
+        const canvas = document.createElement('canvas');
+        canvas.width = SHARE_W;
+        canvas.height = SHARE_H;
+        const ctx = canvas.getContext('2d');
+        const ink = bg.dark ? '#1d1c1a' : '#ffffff';
+        const soft = bg.dark ? 'rgba(29, 28, 26, 0.62)' : 'rgba(255, 255, 255, 0.78)';
+        const gold = bg.dark ? '#8f6a14' : '#f0d489';
+
+        if (photo) {
+            const scale = Math.max(SHARE_W / photo.naturalWidth, SHARE_H / photo.naturalHeight);
+            const w = photo.naturalWidth * scale;
+            const hgt = photo.naturalHeight * scale;
+            ctx.drawImage(photo, (SHARE_W - w) / 2, (SHARE_H - hgt) / 2, w, hgt);
+            ctx.fillStyle = 'rgba(12, 12, 16, 0.42)';
+            ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+            const shade = ctx.createLinearGradient(0, 0, 0, SHARE_H);
+            shade.addColorStop(0, 'rgba(0, 0, 0, 0.38)');
+            shade.addColorStop(0.3, 'rgba(0, 0, 0, 0)');
+            shade.addColorStop(0.7, 'rgba(0, 0, 0, 0)');
+            shade.addColorStop(1, 'rgba(0, 0, 0, 0.5)');
+            ctx.fillStyle = shade;
+            ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+        } else {
+            ctx.fillStyle = bg.color;
+            ctx.fillRect(0, 0, SHARE_W, SHARE_H);
+        }
+
+        const maxWidth = 860;
+        const maxHeight = square ? 540 : 900;
+        let size = square ? 56 : 66;
+        let lines = [];
+        let lineH = 0;
+        for (; size >= (square ? 20 : 26); size -= 2) {
+            ctx.font = `600 ${size}px ${serif}`;
+            lines = [];
+            if (item.keepLines) {
+                text.split('\n').forEach((part) => {
+                    if (!part.trim()) { lines.push(''); return; }
+                    shareBalance(ctx, part.trim(), maxWidth).forEach((line) => lines.push(line));
+                });
+            } else {
+                lines = shareBalance(ctx, text, maxWidth);
+            }
+            lineH = Math.round(size * 1.66);
+            if (lines.reduce((sum, line) => sum + (line ? lineH : lineH * 0.5), 0) <= maxHeight) break;
+        }
+
+        const blockH = lines.reduce((sum, line) => sum + (line ? lineH : lineH * 0.5), 0);
+        const refGap = square ? 62 : 78;
+        const barGap = square ? 52 : 70;
+        const total = barGap + blockH + refGap + 44;
+        let y = Math.round(((square ? 880 : SHARE_H - 20) - total) / 2);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (photo) { ctx.shadowColor = 'rgba(0, 0, 0, 0.45)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 2; }
+
+        ctx.fillStyle = gold;
+        ctx.fillRect(SHARE_W / 2 - 34, y, 68, 4);
+        y += barGap;
+
+        ctx.fillStyle = ink;
+        ctx.font = `600 ${size}px ${serif}`;
+        let lineY = y;
+        lines.forEach((line) => {
+            if (!line) { lineY += lineH * 0.5; return; }
+            ctx.fillText(line, SHARE_W / 2, lineY + lineH / 2);
+            lineY += lineH;
+        });
+        y += blockH + refGap;
+
+        ctx.font = `600 38px ${sans}`;
+        ctx.fillStyle = ink;
+        ctx.fillText(ref, SHARE_W / 2, y);
+        ctx.font = `500 26px ${sans}`;
+        ctx.fillStyle = soft;
+        ctx.fillText(item.sub, SHARE_W / 2, y + 50);
+
+        const brandY = square ? 912 : 1590;
+        ctx.font = `500 50px ${logoFont}`;
+        const brandW = ctx.measureText('Dear Lord').width;
+        const iconSize = icon ? 46 : 0;
+        const gap = icon ? 14 : 0;
+        const startX = (SHARE_W - (iconSize + gap + brandW)) / 2;
+        ctx.globalAlpha = 0.92;
+        if (icon) ctx.drawImage(bg.dark ? shareTint(icon, ink, 92) : icon, startX, brandY - iconSize / 2 - 2, iconSize, iconSize);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ink;
+        ctx.fillText('Dear Lord', startX + iconSize + gap, brandY);
+        ctx.globalAlpha = 1;
+
+        ctx.textAlign = 'center';
+        ctx.font = `500 22px ${sans}`;
+        ctx.fillStyle = soft;
+        const site = 'DEARLORD.KR';
+        const track = 9;
+        const siteW = Array.prototype.reduce.call(site, (sum, ch) => sum + ctx.measureText(ch).width, 0) + track * (site.length - 1);
+        let siteX = (SHARE_W - siteW) / 2;
+        ctx.textAlign = 'left';
+        Array.prototype.forEach.call(site, (ch) => {
+            ctx.fillText(ch, siteX, brandY + (square ? 54 : 60));
+            siteX += ctx.measureText(ch).width + track;
+        });
+        ctx.textAlign = 'center';
+        ctx.font = `500 24px ${sans}`;
+        ctx.fillText('© 2026 비콘랩스. All rights reserved.', SHARE_W / 2, SHARE_H - (square ? 40 : 64));
+
+        return new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))), 'image/jpeg', 0.93);
+        });
+    }
+
+    async function shareRender() {
+        const token = ++Share.token;
+        const img = $('verse-share-img');
+        const modal = $('verse-share-modal');
+        if (modal) modal.classList.add('is-busy');
+        try {
+            const blob = await shareDraw();
+            if (token !== Share.token) return;
+            if (Share.url) URL.revokeObjectURL(Share.url);
+            Share.blob = blob;
+            Share.url = URL.createObjectURL(blob);
+            Share.square = !!Share.square;
+            Share.name = `DearLord_${Share.square ? '1x1_' : ''}${Share.item.ref.replace(/[:\s,]+/g, '_')}.jpg`;
+            if (img) img.src = Share.url;
+            const send = $('verse-share-send');
+            if (send) {
+                let ok = false;
+                try { ok = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], Share.name, { type: 'image/jpeg' })] })); } catch (e) {}
+                send.hidden = !ok;
+            }
+        } catch (err) {
+            console.error('Share image failed:', err);
+            if (token === Share.token) showToast('이미지를 만들지 못했습니다. 다시 시도해 주세요.');
+        } finally {
+            if (token === Share.token && modal) modal.classList.remove('is-busy');
+        }
+    }
+
+    function shareRenderBgs() {
+        const box = $('verse-share-bgs');
+        if (!box) return;
+        if (!box.children.length) {
+            const rows = [['사진', el('div', 'share-bg-list')], ['단색', el('div', 'share-bg-list')]];
+            SHARE_BGS.forEach((bg, i) => {
+                const btn = el('button', 'share-bg');
+                btn.type = 'button';
+                btn.dataset.action = 'verse-share-bg';
+                btn.dataset.index = i;
+                btn.setAttribute('aria-label', bg.label ? `${bg.label} 배경` : `사진 배경 ${i + 1}`);
+                if (bg.label) btn.title = bg.label;
+                if (bg.src) btn.style.backgroundImage = `url("${bg.src}")`;
+                else btn.style.backgroundColor = bg.color;
+                rows[bg.src ? 0 : 1][1].appendChild(btn);
+            });
+            rows.forEach(([label, list]) => {
+                const row = el('div', 'share-bg-row');
+                row.appendChild(el('span', 'share-bg-label', label));
+                row.appendChild(list);
+                box.appendChild(row);
+            });
+        }
+        Array.prototype.forEach.call(box.querySelectorAll('.share-bg'), (btn) => {
+            const on = Number(btn.dataset.index) === Share.bg;
+            btn.classList.toggle('is-on', on);
+            btn.setAttribute('aria-pressed', String(on));
+        });
+    }
+
+    function shareOpen() {
+        if (Typing.on) { showToast('타자 연습을 끄고 절을 눌러 선택해 주세요.'); return; }
+        if (!Share.ctx || Share.picked.length === 0) { showToast('공유할 절을 눌러 선택해 주세요.'); return; }
+        Share.item = {
+            text: Share.picked.map((no) => Share.ctx.verses[no - 1]).join(' '),
+            keepLines: false,
+            ref: shareRefText(),
+            sub: '개역한글'
+        };
+        shareShow('말씀 공유');
+    }
+
+    function shareShow(title) {
+        const modal = $('verse-share-modal');
+        if (!modal) return;
+        const head = modal.querySelector('.share-head h3');
+        if (head) head.textContent = title;
+        modal.setAttribute('aria-label', `${title} 이미지`);
+        shareRenderBgs();
+        shareSyncRatio();
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        shareRender();
+    }
+
+    function shareClose() {
+        const modal = $('verse-share-modal');
+        if (!modal) return;
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function shareSetRatio(target) {
+        const square = target.dataset.ratio === 'square';
+        if (square === !!Share.square) return;
+        Share.square = square;
+        shareSyncRatio();
+        shareRender();
+    }
+
+    function shareSyncRatio() {
+        const modal = $('verse-share-modal');
+        if (!modal) return;
+        const square = !!Share.square;
+        modal.classList.toggle('is-square', square);
+        Array.prototype.forEach.call(modal.querySelectorAll('.share-ratio button'), (btn) => {
+            const on = (btn.dataset.ratio === 'square') === square;
+            btn.classList.toggle('is-on', on);
+            btn.setAttribute('aria-pressed', String(on));
+        });
+        const note = modal.querySelector('.share-note');
+        if (note) note.textContent = square ? '정사각형(1080×1080)으로 저장돼요.' : '인스타그램 스토리 비율(1080×1920)로 저장돼요.';
+    }
+
+    function shareSetBg(target) {
+        const index = Number(target.dataset.index);
+        if (!(index >= 0 && index < SHARE_BGS.length) || index === Share.bg) return;
+        Share.bg = index;
+        shareRenderBgs();
+        shareRender();
+    }
+
+    function shareSave() {
+        if (!Share.blob || !Share.url) return;
+        const link = document.createElement('a');
+        link.href = Share.url;
+        link.download = Share.name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast(isInAppBrowser() ? '저장이 안 되면 이미지를 길게 눌러 저장해 주세요.' : '이미지를 저장했습니다.');
+    }
+
+    function shareSend() {
+        if (!Share.blob || !navigator.share) return;
+        const file = new File([Share.blob], Share.name, { type: 'image/jpeg' });
+        navigator.share({ files: [file] }).catch(() => {});
     }
 
     function chapterLink(label, iconName, iconFirst, href) {
@@ -551,6 +972,18 @@
             history.replaceState(null, '', `#/bible/${Bible.current.b}/${Bible.current.c}${verseNo ? '/' + verseNo : ''}`);
             highlightVerse(verseNo, true);
         });
+
+        if (DOM.bibleContent) DOM.bibleContent.addEventListener('click', (e) => {
+            if (Typing.on || !e.target.closest) return;
+            if (e.target.closest('.verse-share-bar')) return;
+            const row = e.target.closest('.verse-row');
+            if (!row || !row.dataset.verse) return;
+            const sel = window.getSelection ? String(window.getSelection()) : '';
+            if (sel) return;
+            sharePickRow(row);
+        });
+        const shareModal = $('verse-share-modal');
+        if (shareModal) shareModal.addEventListener('click', (e) => { if (e.target === shareModal) shareClose(); });
 
         let lastScrollTop = 0;
         let scrollTicking = false;
@@ -1172,11 +1605,14 @@
             AppState.homeEnded = true;
             const overlay = $('home-yt-overlay');
             if (overlay && !overlay.classList.contains('show')) overlay.classList.add('show');
-        } else if (state !== YT.PlayerState.PLAYING) {
+        } else if (state === YT.PlayerState.UNSTARTED || state === YT.PlayerState.CUED) {
+            return;
+        } else if (state === YT.PlayerState.PLAYING && rawTime < HOME_YT_START_TIME - 1) {
+            YTState.homePlayer.seekTo(HOME_YT_START_TIME, true);
             return;
         }
 
-        const now = Math.max(0, rawTime - HOME_YT_START_TIME);
+        const now =Math.max(0, rawTime - HOME_YT_START_TIME);
 
         let targetVolume = 100;
         if (now >= DURATION - FADE_OUT_SEC && now <= DURATION) {
@@ -1320,16 +1756,53 @@
         });
     }
 
-    function introShow(text, ref, instant) {
+    function introSetRef(num) {
+        const ref = DOM.introRef;
+        if (!ref) return;
+        if (!num) {
+            ref.textContent = '';
+            delete ref.dataset.num;
+            return;
+        }
+        const next = document.createElement('span');
+        next.className = 'n';
+        next.textContent = num;
+        let wrap = ref.querySelector('.intro-ref-num');
+        if (!ref.dataset.num || !wrap) {
+            ref.textContent = '';
+            const book = document.createElement('span');
+            book.textContent = 'GENESIS(창세기) 1:';
+            wrap = document.createElement('span');
+            wrap.className = 'intro-ref-num';
+            wrap.appendChild(next);
+            ref.appendChild(book);
+            ref.appendChild(wrap);
+        } else if (ref.dataset.num !== String(num)) {
+            Array.prototype.forEach.call(wrap.querySelectorAll('.n'), (old) => {
+                if (old.classList.contains('is-out')) { old.remove(); return; }
+                old.classList.remove('is-in');
+                old.classList.add('is-out');
+                setTimeout(() => old.remove(), 1100);
+            });
+            next.classList.add('is-in');
+            wrap.appendChild(next);
+        }
+        ref.dataset.num = String(num);
+    }
+
+    function introShow(text, num, instant) {
         if (!DOM.introBody || !DOM.introText) return;
         if (Intro.swapTimer) clearTimeout(Intro.swapTimer);
         const apply = () => {
             introRender(text);
             DOM.introText.classList.toggle('is-long', text.length > 40);
-            if (DOM.introRef) DOM.introRef.textContent = ref || '';
+            introSetRef(num);
             DOM.introBody.classList.add('is-shown');
+            DOM.introBody.classList.remove('ref-hold');
         };
         if (instant) { apply(); return; }
+        const hold = !!(num && DOM.introRef && DOM.introRef.dataset.num && DOM.introBody.classList.contains('is-shown'));
+        DOM.introBody.classList.toggle('ref-hold', hold);
         DOM.introBody.classList.remove('is-shown');
         Intro.swapTimer = setTimeout(apply, 750);
     }
@@ -1342,7 +1815,7 @@
         if (Intro.idx >= INTRO_VERSES.length) { introFinish(false); return; }
         if (Intro.idx === INTRO_LIGHT_AT) introSetLit(true);
         const text = INTRO_VERSES[Intro.idx];
-        introShow(text, `GENESIS(창세기) 1:${Intro.idx + 1}`, false);
+        introShow(text, Intro.idx + 1, false);
         introSyncUI();
         Intro.timer = setTimeout(introStep, 4600 + text.length * 80);
     }
@@ -1353,7 +1826,7 @@
         Intro.waiting = false;
         try { sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch (e) {}
         if (!AppState.homeLit) introSetLit(true);
-        introShow(INTRO_TAGLINE, '', instant);
+        introShow(INTRO_TAGLINE, 0, instant);
         introSyncUI();
         if (DOM.introReplay) DOM.introReplay.hidden = false;
         if (DOM.introBrand) DOM.introBrand.hidden = false;
@@ -1377,7 +1850,7 @@
         Intro.waiting = false;
         if (DOM.introReplay) DOM.introReplay.hidden = true;
         if (DOM.introBrand) DOM.introBrand.hidden = true;
-        if (DOM.introBody) DOM.introBody.classList.remove('is-shown');
+        if (DOM.introBody) DOM.introBody.classList.remove('is-shown', 'ref-hold');
         introSetLit(false);
         introSyncUI();
         Intro.timer = setTimeout(introStep, 1400);
@@ -1572,7 +2045,7 @@
         if (YTState.isVisible === visible) return;
         YTState.isVisible = visible;
         if (DOM.miniPlayer) DOM.miniPlayer.classList.toggle('show', visible);
-        if (visible) setPlayerTucked(false);
+        if (visible) { setPlayerTucked(false); YTState.autoTucked = false; }
         updatePlayerHeight();
         markCurrentSong();
     }
@@ -1801,6 +2274,18 @@
         if (YTState.isLyricsFullMode) scrollFullLyricsToCurrentIdx(YTState.currentLyricIdx);
     }
 
+    function setFsVideoMode(on) {
+        YTState.isVideoMode = !!on;
+        if (DOM.fsPlayer) DOM.fsPlayer.classList.toggle('video-mode', YTState.isVideoMode);
+        const toggle = $('fs-mode-toggle');
+        if (!toggle) return;
+        Array.prototype.forEach.call(toggle.querySelectorAll('button'), (btn) => {
+            const active = (btn.dataset.mode === 'video') === YTState.isVideoMode;
+            btn.classList.toggle('is-on', active);
+            btn.setAttribute('aria-pressed', String(active));
+        });
+    }
+
     function renderFullLyricsList(lyrics) {
         const container = DOM.fsLyricsFullList;
         if (!container) return;
@@ -1938,6 +2423,13 @@
         'bible-retry': handleRoute,
         'typing-toggle': toggleTyping,
         'typing-restart': typingRestart,
+        'verse-share-open': shareOpen,
+        'verse-share-close': shareClose,
+        'verse-share-clear': shareClear,
+        'verse-share-bg': shareSetBg,
+        'verse-share-ratio': shareSetRatio,
+        'verse-share-save': shareSave,
+        'verse-share-send': shareSend,
         'play-song': playSong,
         'music-view': (target) => setMusicView(target.dataset.view === 'list' ? 'list' : 'grid', true),
         'player-toggle': toggleYtPlayPause,
@@ -1951,6 +2443,7 @@
         'player-show': showMiniPlayer,
         'player-fs-playlist': toggleFsPlaylist,
         'player-lyrics-mode': toggleFsLyricsMode,
+        'player-video-mode': (target) => setFsVideoMode(target.dataset.mode === 'video'),
         'player-seek-lyric': seekToLyric,
         'player-seek': seekYtProgress,
         'modal-close': closeInAppWarning,
@@ -1968,7 +2461,9 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 const modal = $('inapp-warning-modal');
+                const shareModal = $('verse-share-modal');
                 if (modal && modal.classList.contains('show')) closeInAppWarning();
+                else if (shareModal && shareModal.classList.contains('show')) shareClose();
                 else if (YTState.isFsVisible) closeFullscreenPlayer();
                 return;
             }
@@ -1980,6 +2475,14 @@
 
         const musicNav = $('nav-music');
         if (musicNav) musicNav.addEventListener('click', onMusicNavClick);
+        if (DOM.fsPlayer) DOM.fsPlayer.addEventListener('click', (e) => {
+            const overlay = DOM.fsPlaylistOverlay;
+            if (!overlay || !overlay.classList.contains('show')) return;
+            if (overlay.contains(e.target) || e.target.closest('button, a, [data-action]')) return;
+            e.preventDefault();
+            e.stopPropagation();
+            toggleFsPlaylist();
+        }, true);
 
         const modal = $('inapp-warning-modal');
         if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeInAppWarning(); });
